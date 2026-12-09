@@ -200,6 +200,17 @@ import {RouletteSimulator} from '~/composables/rouletteSimulator';
 import {MartingaleStrategy} from '~/composables/strategies/martingaleStrategy';
 import {FixedBetStrategy} from '~/composables/strategies/fixedBetStrategy';
 import {CocomoStrategy} from '~/composables/strategies/cocomoStrategy';
+import {ParoliStrategy} from '~/composables/strategies/paroliStrategy';
+import {GrandMartingaleStrategy} from '~/composables/strategies/grandMartingaleStrategy';
+import {DAlembertStrategy} from '~/composables/strategies/dalembertStrategy';
+import {FibonacciStrategy} from '~/composables/strategies/fibonacciStrategy';
+import {LabouchereStrategy} from '~/composables/strategies/labouchereStrategy';
+import {OscarsGrindStrategy} from '~/composables/strategies/oscarsGrindStrategy';
+import {OneThreeTwoFourStrategy} from '~/composables/strategies/oneThreeTwoFourStrategy';
+import {DozenPairStrategy} from '~/composables/strategies/dozenPairStrategy';
+import {JamesBondStrategy} from '~/composables/strategies/jamesBondStrategy';
+import {AiOptimisedStrategy} from '~/composables/strategies/aiOptimisedStrategy';
+import {GeneticStrategy} from '~/composables/strategies/geneticStrategy';
 import {ONE_TO_36_WHEEL, EUROPEAN_WHEEL, AMERICAN_WHEEL, SpotHelper} from '~/utils/spotHelper';
 import {drawBalanceChart} from '~/utils/chartHelper';
 import type {SimulationConfig} from '~/composables/useSimulationConfig';
@@ -313,6 +324,39 @@ const initializeSimulation = () => {
         break;
       case 'cocomo':
         strategy = new CocomoStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
+        break;
+      case 'paroli':
+        strategy = new ParoliStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
+        break;
+      case 'grandMartingale':
+        strategy = new GrandMartingaleStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
+        break;
+      case 'dalembert':
+        strategy = new DAlembertStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
+        break;
+      case 'fibonacci':
+        strategy = new FibonacciStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
+        break;
+      case 'labouchere':
+        strategy = new LabouchereStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
+        break;
+      case 'oscarsGrind':
+        strategy = new OscarsGrindStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
+        break;
+      case 'oneThreeTwoFour':
+        strategy = new OneThreeTwoFourStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
+        break;
+      case 'dozenPair':
+        strategy = new DozenPairStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
+        break;
+      case 'jamesBond':
+        strategy = new JamesBondStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
+        break;
+      case 'aiOptimised':
+        strategy = new AiOptimisedStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
+        break;
+      case 'genetic':
+        strategy = new GeneticStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
         break;
       default:
         strategy = new FixedBetStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
@@ -466,6 +510,17 @@ const getStrategyDisplayName = (strategyName: string) => {
     case 'martingale': return 'Martingale Strategy';
     case 'fixed': return 'Fixed Bet Strategy';
     case 'cocomo': return 'Cocomo Strategy';
+    case 'paroli': return 'Paroli Strategy';
+    case 'grandMartingale': return 'Grand Martingale Strategy';
+    case 'dalembert': return "D'Alembert Strategy";
+    case 'fibonacci': return 'Fibonacci Strategy';
+    case 'labouchere': return 'Labouchere Strategy';
+    case 'oscarsGrind': return "Oscar's Grind Strategy";
+    case 'oneThreeTwoFour': return '1-3-2-4 Strategy';
+    case 'dozenPair': return 'Two-Dozen Coverage Strategy';
+    case 'jamesBond': return 'James Bond Strategy';
+    case 'aiOptimised': return 'AI Optimised Strategy';
+    case 'genetic': return 'Genetic Strategy (GA-tuned)';
     default: return strategyName;
   }
 };

@@ -154,9 +154,20 @@ const spotGenerateTypeOptions = [
 ];
 
 const availableStrategies = [
+  {label: 'AI Optimised Strategy (backtest-tuned: capped recovery + profit/loss locks)', value: 'aiOptimised'},
+  {label: 'Genetic Strategy (evolved by GA: same family, larger unit / bigger lock-in)', value: 'genetic'},
   {label: 'Martingale Strategy', value: 'martingale'},
   {label: 'Fixed Bet Strategy', value: 'fixed'},
   {label: 'Cocomo Strategy', value: 'cocomo'},
+  {label: 'Paroli (Reverse Martingale) Strategy', value: 'paroli'},
+  {label: 'Grand Martingale Strategy', value: 'grandMartingale'},
+  {label: "D'Alembert Strategy", value: 'dalembert'},
+  {label: 'Fibonacci Strategy', value: 'fibonacci'},
+  {label: 'Labouchere Strategy', value: 'labouchere'},
+  {label: "Oscar's Grind Strategy", value: 'oscarsGrind'},
+  {label: '1-3-2-4 Strategy', value: 'oneThreeTwoFour'},
+  {label: 'Two-Dozen Coverage Strategy', value: 'dozenPair'},
+  {label: 'James Bond Strategy', value: 'jamesBond'},
 ];
 
 const canStartSimulation = computed(() => {
