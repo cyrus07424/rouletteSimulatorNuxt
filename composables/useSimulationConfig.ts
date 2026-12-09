@@ -17,7 +17,7 @@ const defaultConfig: SimulationConfig = {
   minBetAmount: 1,
   maxBetAmount: 100,
   simulationSpeed: 100,
-  selectedStrategies: ['martingale', 'fixed', 'cocomo'], // All strategies selected by default
+  selectedStrategies: ['aiOptimised', 'martingale', 'fixed', 'cocomo'],
 };
 
 // Global state shared across all instances
