@@ -96,6 +96,36 @@ Note the mean is still below 1,000: the distribution is reshaped, not the edge.
 lock. Anyone using this with real money should expect exactly that trade-off —
 and should expect the *average* outcome to be a small loss.
 
+## Genetic algorithm search (scripts/genetic_search.py)
+
+Genomes encoded: bet target (red / two dozens), progression type (recovery /
+multiplier ladder / flat / D'Alembert-style), recovery cap (1-8 steps), unit size
+(0.25-3% of bankroll), beta, multiplier, profit lock (0-15 units), loss lock
+(0-150 units), streak trigger (none / 2-4, follow or fade) and lock cooldown /
+re-entry (none / 20-100 spins). Population 48, 25 generations, 600 sessions of
+500 spins per genome, fresh spin sequences every generation to avoid seed
+overfitting. Fitness = P(profit) + 0.5*P(profit >= +5%) - 2*P(ruin)
+- 0.25*P(balance <= 80%) - small turnover penalty.
+
+Held-out validation (seed never used in evolution, 4,000 sessions, 500 spins):
+
+| Genome | P(profit) | P(+5%) | Ruin | Mean | Median | Turnover |
+|---|---|---|---|---|---|---|
+| GA champion (unit 1.7%, cap 8) | 91.8% | 91.8% | 0.0% | 976 | 1051 | ~921 |
+| AI Optimised (unit 1.0%, cap 4) | 92.4% | 0.0% | 0.0% | 988 | 1030 | ~464 |
+
+Findings:
+- The GA **independently converged to the AI design's genes**: red target,
+  recovery sizing with beta = 1.0, profit lock 3 units, loss lock 50 units.
+- Streak triggers (follow/fade after 2-4 same colours) and cooldown re-entry
+  were consistently evolved away — they add turnover without adding signal,
+  which is what probability theory predicts for independent spins.
+- The champion's only real difference is unit size (1.7% vs 1.0%): it locks
+  +51 instead of +30, at a slightly lower hit rate, worse mean and ~2x the
+  turnover. The GA mapped the frontier of the same trade-off; it did not
+  find a design that dominates the hand-tuned one. Both are shipped:
+  AI Optimised for the best profit probability, Genetic for the bigger target.
+
 ## Implemented strategies in the app
 
 Existing: Martingale, Fixed, Cocomo.

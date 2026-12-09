@@ -155,6 +155,7 @@ const spotGenerateTypeOptions = [
 
 const availableStrategies = [
   {label: 'AI Optimised Strategy (backtest-tuned: capped recovery + profit/loss locks)', value: 'aiOptimised'},
+  {label: 'Genetic Strategy (evolved by GA: same family, larger unit / bigger lock-in)', value: 'genetic'},
   {label: 'Martingale Strategy', value: 'martingale'},
   {label: 'Fixed Bet Strategy', value: 'fixed'},
   {label: 'Cocomo Strategy', value: 'cocomo'},

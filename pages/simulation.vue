@@ -210,6 +210,7 @@ import {OneThreeTwoFourStrategy} from '~/composables/strategies/oneThreeTwoFourS
 import {DozenPairStrategy} from '~/composables/strategies/dozenPairStrategy';
 import {JamesBondStrategy} from '~/composables/strategies/jamesBondStrategy';
 import {AiOptimisedStrategy} from '~/composables/strategies/aiOptimisedStrategy';
+import {GeneticStrategy} from '~/composables/strategies/geneticStrategy';
 import {ONE_TO_36_WHEEL, EUROPEAN_WHEEL, AMERICAN_WHEEL, SpotHelper} from '~/utils/spotHelper';
 import {drawBalanceChart} from '~/utils/chartHelper';
 import type {SimulationConfig} from '~/composables/useSimulationConfig';
@@ -353,6 +354,9 @@ const initializeSimulation = () => {
         break;
       case 'aiOptimised':
         strategy = new AiOptimisedStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
+        break;
+      case 'genetic':
+        strategy = new GeneticStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
         break;
       default:
         strategy = new FixedBetStrategy(config.value.initialBalance, config.value.minBetAmount, config.value.maxBetAmount);
@@ -516,6 +520,7 @@ const getStrategyDisplayName = (strategyName: string) => {
     case 'dozenPair': return 'Two-Dozen Coverage Strategy';
     case 'jamesBond': return 'James Bond Strategy';
     case 'aiOptimised': return 'AI Optimised Strategy';
+    case 'genetic': return 'Genetic Strategy (GA-tuned)';
     default: return strategyName;
   }
 };
